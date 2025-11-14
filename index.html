@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Aplicando Conhecimento - Aula 7</title>
+</head>
+<body>
+
+<h1>Times Favoritos</h1>
+
+<div id="listaTimes"></div>
+
+<h2>Resultado da Pesquisa</h2>
+<div id="resultado"></div>
+
+<script>
+// Array com os times
+var times = [
+    {
+        modalidade: "Futebol",
+        nome: "São Paulo",
+        jogadores: 11,
+        cor: "vermelho"
+    },
+    {
+        modalidade: "Basquete",
+        nome: "Lakers",
+        jogadores: 12,
+        cor: "dourado"
+    },
+    {
+        modalidade: "Vôlei",
+        nome: "Ultrajet",
+        jogadores: 6,
+        cor: "azul"
+    }
+];
+
+// Exibir a lista completa de times
+var divLista = document.getElementById("listaTimes");
+var html = "<h3>Lista Completa:</h3><ul>";
+
+for (var i = 0; i < times.length; i++) {
+    html += "<li>" +
+        times[i].modalidade + " - " +
+        times[i].nome + " - Jogadores: " +
+        times[i].jogadores + " - Cor: " +
+        times[i].cor +
+        "</li>";
+}
+
+html += "</ul>";
+divLista.innerHTML = html;
+
+// Escolher uma cor
+var corEscolhida = prompt("Digite uma cor predominante (vermelho, dourado ou azul):");
+
+var resultadoDiv = document.getElementById("resultado");
+var encontrado = false;
+
+// Procurar no array
+for (var i = 0; i < times.length; i++) {
+    if (times[i].cor.toLowerCase() === corEscolhida.toLowerCase()) {
+
+        resultadoDiv.innerHTML =
+            "<p><strong>Modalidade:</strong> " + times[i].modalidade + "</p>" +
+            "<p><strong>Time:</strong> " + times[i].nome + "</p>" +
+            "<p><strong>Jogadores:</strong> " + times[i].jogadores + "</p>" +
+            "<p><strong>Cor predominante:</strong> " + times[i].cor + "</p>";
+
+        encontrado = true;
+        break;
+    }
+}
+
+// Caso não encontre
+if (!encontrado) {
+    resultadoDiv.innerHTML = "<p>Cor não encontrada no banco de dados.</p>";
+}
+</script>
+
+</body>
+</html>
